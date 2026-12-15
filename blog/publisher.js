@@ -25,12 +25,17 @@
     window.__tpubHook = true;
   }
 
+  // 업로드 중에는 getContent가 "이미지 업로드가 완료된 후" 오류를 던지므로 null로 돌려 기다리게 한다
   function imageMarks() {
-    return (tinymce.activeEditor.getContent().match(/\[##_Image\|[^\]]*?_##\]/g) || []);
+    try {
+      return (tinymce.activeEditor.getContent().match(/\[##_Image\|[^\]]*?_##\]/g) || []);
+    } catch (e) { return null; }
   }
 
   async function uploadToEditor(blob, name) {
-    const before = imageMarks().length;
+    const ready = await waitFor(() => imageMarks(), 60000);
+    if (!ready) throw new Error('이전 업로드가 끝나지 않음');
+    const before = ready.length;
     window.__tpubCapture = true; window.__tpubCaptured = null;
     const findItem = () => [...document.querySelectorAll('.mce-tistory-attach-item')].find(e => e.textContent.trim() === '사진');
     if (!findItem()) {  // 첨부 메뉴는 처음 열 때 만들어짐
@@ -47,9 +52,8 @@
     dt.items.add(new File([blob], name, { type: blob.type || 'image/jpeg' }));
     inp.files = dt.files;
     inp.dispatchEvent(new Event('change', { bubbles: true }));
-    const ok = await waitFor(() => imageMarks().length > before, 30000);
-    if (!ok) throw new Error('업로드 응답 없음: ' + name);
-    const marks = imageMarks();
+    const marks = await waitFor(() => { const m = imageMarks(); return m && m.length > before ? m : null; }, 60000);
+    if (!marks) throw new Error('업로드 응답 없음: ' + name);
     return marks[marks.length - 1];
   }
 
@@ -169,6 +173,7 @@
     }
     const left = html.match(/\{\{[A-Za-z0-9_]+\}\}/g);
     if (left) throw new Error('채워지지 않은 자리표시: ' + left.join(','));
+    await waitFor(() => imageMarks(), 60000);
     tinymce.activeEditor.setContent(html);
     say('본문 ' + html.length + '자');
 
