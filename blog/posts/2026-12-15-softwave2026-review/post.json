@@ -1,0 +1,56 @@
+{
+  "title": "[활동 기록] AI×소프트웨이브 2026 참가 후기: 차량 CAN·드론 MAVLink 체험 현장",
+  "category": "활동 기록",
+  "tags": [
+    "위드시큐",
+    "소프트웨이브2026",
+    "전시회후기",
+    "코엑스",
+    "보안교육",
+    "IoT보안",
+    "차량보안",
+    "CAN",
+    "MAVLink",
+    "해커보드"
+  ],
+  "visibility": "public",
+  "thumb": "THUMB",
+  "images": [
+    {
+      "key": "THUMB",
+      "file": "thumb.jpg"
+    },
+    {
+      "key": "P01",
+      "file": "p01_venue.jpg"
+    },
+    {
+      "key": "P02",
+      "file": "p02_booth.jpg"
+    },
+    {
+      "key": "P03",
+      "file": "p03_crowd.jpg"
+    },
+    {
+      "key": "P04",
+      "file": "p04_visitors.jpg"
+    },
+    {
+      "key": "P05",
+      "file": "p05_kit.jpg"
+    },
+    {
+      "key": "P06",
+      "file": "p06_table.jpg"
+    },
+    {
+      "key": "P07",
+      "file": "p07_demo.jpg"
+    },
+    {
+      "key": "P08",
+      "file": "p08_consult.jpg"
+    }
+  ]
+}
