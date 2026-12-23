@@ -1,0 +1,28 @@
+{
+  "title": "NSA의 양자내성암호 즉시 전환 권고(2026.12.2)와 암호 민첩성: 산업용 기기는 왜 더 어려운가",
+  "category": "AI × 보안",
+  "tags": [
+    "위드시큐",
+    "김동원 교수",
+    "양자내성암호",
+    "PQC",
+    "암호민첩성",
+    "NSA",
+    "임베디드보안",
+    "제어시스템보안",
+    "타원곡선암호",
+    "AI보안"
+  ],
+  "visibility": "private",
+  "thumb": "THUMB",
+  "images": [
+    {
+      "key": "THUMB",
+      "file": "thumb.jpg"
+    },
+    {
+      "key": "D1",
+      "file": "d_agility.png"
+    }
+  ]
+}

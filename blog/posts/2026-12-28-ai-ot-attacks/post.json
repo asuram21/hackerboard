@@ -1,0 +1,29 @@
+{
+  "title": "2026년 실제로 확인된 AI 활용 제어시스템 공격: 사례로 본 제어시스템 보안의 과제",
+  "category": "위협 분석",
+  "tags": [
+    "위드시큐",
+    "김동원 교수",
+    "제어시스템보안",
+    "OT보안",
+    "AI보안",
+    "SCADA",
+    "PLC",
+    "기반시설보안",
+    "Dragos",
+    "CISA",
+    "IEC62443"
+  ],
+  "visibility": "private",
+  "thumb": "THUMB",
+  "images": [
+    {
+      "key": "THUMB",
+      "file": "thumb.jpg"
+    },
+    {
+      "key": "D1",
+      "file": "d_stages.png"
+    }
+  ]
+}
